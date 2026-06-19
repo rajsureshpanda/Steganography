@@ -1,0 +1,141 @@
+/*
+ * Name        : Raj Suresh Panda
+
+ * Start Date  : 13/12/2025
+
+ * End Date    : 21/12/2025
+ 
+ * Description : Steganography Project – In this project, secret data is stored in the LSB (Least Significant Bit) of a .bmp image file,
+                 which is a form of digital steganography. The image file used is a .bmp file because it is uncompressed, large in size,
+                 and lossless, so hidden data does not get distorted. A .bmp file contains 54 bytes of header, followed by RGB pixel data 
+                 where the actual hiding of information happens, and then EOF. Encoding into the LSB of RGB bytes keeps visual distortion 
+                 minimal compared to using MSB.
+ 
+ * Encoding and Decoding :
+
+ * If argc value is other than 3, 4, or 5 the program prints a usage or error message. The operation type is 
+   checked: encode (-e), decode (-d); anything else is treated as unsupported. For encoding, arguments must be
+   minimum 4 and maximum 5, with usage:
+ 
+ * ./lsb_steg -e <.bmp file> <secret file(.c/.sh/.txt)> [output .bmp file (optional)]
+ 
+ * For decoding, arguments must be minimum 3 and maximum 4, with usage:
+ 
+ * ./lsb_steg -d <steged .bmp file> [decoded secret file name without extension (optional)]
+ 
+ * During encoding, the program first checks whether the RGB capacity of the image is sufficient for the secret file. 
+   If it fits, the 54‑byte BMP header is copied unchanged to the output image. A magic string (for example "#*") is then 
+   encoded in the LSBs of the first 16 bytes of RGB data, followed by the size of the secret file extension, the extension 
+   itself, the size of the secret file, and finally the secret file data, all into the LSBs of RGB bytes. Remaining image 
+   bytes are copied as‑is. During decoding, the first 54 bytes are skipped, the magic string is read back and verified; if 
+   it matches, the size of the extension, the extension, the size of the secret file, and the secret data are decoded from 
+   the LSBs and written into the reconstructed output file.
+ 
+
+ * SAMPLE INPUT :
+ 
+ *      ./lsb_steg -e beautiful.bmp secret.txt steged_beautiful.bmp
+ 
+
+ * SAMPLE OUTPUT :
+ *
+ *      INFO: Opening required files
+ *      INFO: Opened beautiful.bmp
+ *      INFO: Opened secret.txt
+ *      INFO: Opened steged_beautiful.bmp
+ *      INFO: Done
+ *      INFO: ## Encoding Procedure Started ##
+ *      INFO: Checking for secret.txt size
+ *      INFO: Done. Not Empty
+ *      INFO: Checking for beautiful.bmp capacity to handle secret.txt
+ *      INFO: Done. Found OK
+ *      INFO: Copying Image Header
+ *      INFO: Done
+ *      INFO: Encoding Magic String Signature
+ *      INFO: Done
+ *      INFO: Encoding secret.txt File Extension
+ *      INFO: Done
+ *      INFO: Encoding secret.txt File Size
+ *      INFO: Done
+ *      INFO: Encoding secret.txt File Data
+ *      INFO: Done
+ *      INFO: Copying Left Over Data
+ *      INFO: Done
+ *      INFO: ## Encoding Done Successfully ##
+ 
+
+ * SAMPLE INPUT :
+ *
+ *      ./lsb_steg -e beautiful.bmp secret.txt
+ 
+
+ * SAMPLE OUTPUT :
+ *
+ *      INFO: Output file not mentioned. Creating steged_img.bmp as default
+ *      INFO: Opening required files
+ *      INFO: Opened beautiful.bmp
+ *      INFO: Opened secret.txt
+ *      INFO: Opened steged_img.bmp
+ *      INFO: Done
+ *      INFO: ## Encoding Procedure Started ##
+ *      ...
+ *      INFO: ## Encoding Done Successfully ##
+ *
+ * SAMPLE INPUT :
+ *
+ *      ./lsb_steg -d steged_beautiful.bmp
+ *
+ * SAMPLE OUTPUT :
+ *
+ *      INFO: ## Decoding Procedure Started ##
+ *      INFO: Opening required files
+ *      INFO: Opened steged_beautiful.bmp
+ *      INFO: Decoding Magic String Signature
+ *      INFO: Done
+ *      INFO: Decoding Output File Extension
+ *      INFO: Done
+ *      INFO: Output file not mentioned. Creating decoded.txt as default
+ *      INFO: Opened decoded.txt
+ *      INFO: Done. Opened all required files
+ *      INFO: Decoding decoded.txt File Size
+ *      INFO: Done
+ *      INFO: Decoding decoded.txt File Data
+ *      INFO: Done
+ *      INFO: ## Decoding Done Successfully ##
+ *
+ * SAMPLE INPUT :
+ *
+ *      ./lsb_steg
+ *
+ * SAMPLE OUTPUT :
+ *
+ *      ./lsb_steg: Encoding : ./lsb_steg -e <.bmp file> <.txt file> [output file]
+ *      ./lsb_steg: Decoding : ./lsb_steg -d <.bmp file> [output file]
+ *
+ * SAMPLE INPUT :
+ *
+ *      ./lsb_steg -e beautiful
+ *
+ * SAMPLE OUTPUT :
+ *
+ *      ./lsb_steg: Encoding : ./lsb_steg -e <.bmp file> <.txt file> [output file]
+ *
+ * SAMPLE INPUT :
+ *
+ *      ./lsb_steg -d steged_beautiful.bmp secret_msg.txt
+ *
+ * SAMPLE OUTPUT :
+ *
+ *      INFO: ## Decoding Procedure Started ##
+ *      INFO: Opening required files
+ *      INFO: Opened steged_beautiful.bmp
+ *      INFO: Decoding Magic String Signature
+ *      INFO: Done
+ *      INFO: Opened secret_msg.txt
+ *      INFO: Done. Opened all required files
+ *      INFO: Decoding secret_msg.txt File Size
+ *      INFO: Done
+ *      INFO: Decoding secret_msg.txt File Data
+ *      INFO: Done
+ *      INFO: ## Decoding Done Successfully ##
+ */
